@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+*.log
+
+# 安卓安装包导出目录
+release/
+
+# 本地数据备份（含个人日记与账号信息）
+.backup-*.json
+
+# 生产密钥与证书
+certs/
+archive.zip

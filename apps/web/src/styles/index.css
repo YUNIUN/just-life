@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cream: #efe0b0;
+  --color-sky: #b9e6ee;
+  --color-lilac: #d9cdeb;
+  --color-paper: #fbf7ec;
+  --color-surface: #ffffff;
+  --color-ink: #1f2328;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+}
+
+.dark {
+  --color-sky: #182426;
+  --color-lilac: #272430;
+  --color-paper: #201f24;
+  --color-surface: #141416;
+  --color-ink: #ece9e4;
+}
+
+/* 原生壳（Capacitor）注入 --safe-area-inset-top；浏览器里回退到 env() */
+:root {
+  --app-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+  }
+
+  body {
+    @apply m-0 min-w-[320px] font-sans text-ink antialiased;
+  }
+}
+
+/* 封面底色 + 细点纹理，模拟手账纸感；封面不跟随主题 */
+.cover-surface {
+  background-color: var(--color-cream);
+  background-image: radial-gradient(rgba(31, 35, 40, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* 图片灯箱入场动画 */
+@keyframes lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
