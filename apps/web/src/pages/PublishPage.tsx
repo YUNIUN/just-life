@@ -242,7 +242,8 @@ export function PublishPage() {
         images: uploaded,
       })
 
-      navigate('/')
+      // replace 掉发布页的历史记录，返回首页后再触发系统返回手势不会回到发布页
+      navigate('/', { replace: true })
     } catch (error) {
       setImages((prev) =>
         prev.map((item) =>
